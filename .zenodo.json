@@ -1,0 +1,127 @@
+{
+  "title": "Asymptotic list bounds for distinguishing and acyclic colorings",
+  "resource_type": {
+    "id": "publication-preprint"
+  },
+  "publication_date": "2026-12-09",
+  "version": "1.0.0",
+  "publisher": "Zenodo",
+  "creators": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": []
+    },
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Peiwei",
+        "family_name": "Wu",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0008-3096-1669"
+          }
+        ]
+      },
+      "affiliations": []
+    }
+  ],
+  "contributors": [
+    {
+      "person_or_org": {
+        "type": "personal",
+        "given_name": "Qian",
+        "family_name": "Peng",
+        "identifiers": [
+          {
+            "scheme": "orcid",
+            "identifier": "0009-0009-2486-2485"
+          }
+        ]
+      },
+      "affiliations": [],
+      "role": {
+        "id": "contactperson"
+      }
+    }
+  ],
+  "description": "For every fixed positive surplus, lists of size (1 + surplus) times the maximum degree, rounded down, suffice at large degree for a proper acyclic edge coloring that distinguishes adjacent incident color sets on every simple graph without isolated edges. Arbitrary lists on vertices and edges also permit a proper total coloring that distinguishes adjacent total color sets and uses at least three edge colors and at least four colors in total on every cycle. For loopless multigraphs of fixed maximum edge multiplicity, sampling at most one assignment per endpoint pair and label gives the same asymptotic list bound for excluding bichromatic vertex-simple cycles of length at least four. Adjacent edge distinction is possible as well when there is no two-vertex component. The acyclic indices of the uniformly multiplied complete graphs on four and five vertices both equal five times the edge multiplicity. Linear uniform hypergraphs exhibit exponentially many alternating traces even when each color class is a matching.",
+  "subjects": [
+    {
+      "subject": "Adjacent-vertex-distinguishing coloring"
+    },
+    {
+      "subject": "Acyclic list edge coloring"
+    },
+    {
+      "subject": "Acyclic total coloring"
+    },
+    {
+      "subject": "Bounded-multiplicity multigraphs"
+    },
+    {
+      "subject": "Conflict-free matching"
+    },
+    {
+      "subject": "05C15"
+    },
+    {
+      "subject": "05D40"
+    },
+    {
+      "subject": "05C65"
+    }
+  ],
+  "languages": [
+    {
+      "id": "eng"
+    }
+  ],
+  "rights": [
+    {
+      "id": "cc-by-4.0"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25003854",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "isderivedfrom"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    },
+    {
+      "identifier": "10.5281/zenodo.25002252",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "references"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    },
+    {
+      "identifier": "10.5281/zenodo.24991043",
+      "scheme": "doi",
+      "relation_type": {
+        "id": "references"
+      },
+      "resource_type": {
+        "id": "publication-preprint"
+      }
+    }
+  ]
+}

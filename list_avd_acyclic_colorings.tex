@@ -1,0 +1,1125 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,top=.96in,bottom=1.02in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,needspace}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\definecolor{ink}{RGB}{29,62,82}
+\definecolor{teal}{RGB}{16,100,92}
+\definecolor{ochre}{RGB}{148,70,34}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true,
+ pdftitle={Asymptotic list bounds for distinguishing and acyclic colorings},
+ pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Graph coloring and probabilistic combinatorics},
+ pdfkeywords={acyclic list edge coloring, adjacent vertex distinction, total coloring, multigraph}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\numberwithin{equation}{section}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ch}{\operatorname{ch}}
+\newcommand{\Safe}{\operatorname{Safe}}
+\newcommand{\dbl}{d_{\rm bl}}
+\newcommand{\CF}{CFJM}
+\newcommand{\cf}[1]{\cite[#1]{cfjm}}
+\newcommand{\tail}{\mathcal T}
+\raggedbottom
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\title{Asymptotic list bounds for distinguishing\\and acyclic colorings}
+\author{\href{https://orcid.org/0009-0009-2486-2485}{Qian Peng}%
+\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{\texttt{qianpeng@student.unimelb.edu.au}}.
+ORCID 0009-0009-2486-2485.}\qquad
+\href{https://orcid.org/0009-0008-3096-1669}{Peiwei Wu}\thanks{ORCID 0009-0008-3096-1669.}}
+\date{December 9, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every simple graph of maximum degree $\Delta$ without an isolated edge admits an acyclic
+edge coloring from arbitrary lists of size $(1+o(1))\Delta$ that distinguishes the incident
+color sets at adjacent vertices. For total coloring the same list size suffices to distinguish
+adjacent total color sets, give every cycle at least three edge colors, and give it at least
+four colors in total. A joint inclusion estimate separates large stars, while one prescribed
+witness edge separates each pair of small stars. For loopless multigraphs of fixed maximum
+multiplicity we obtain the same asymptotic list bound for excluding bichromatic
+vertex-simple cycles of length at least four. Sampling at most one assignment for each
+endpoint pair and color restores the conflict-link estimate needed for this extension.
+Two complete multigraphs give exact obstructions for growing multiplicity.
+\smallskip
+
+\noindent\emph{2020 Mathematics Subject Classification.} Primary 05C15, 05D40. Secondary 05C65.
+\end{abstract}
+
+\section{Results and context}
+For an edge coloring of a finite graph let $C(v)$ be the set of colors on the star
+$\partial v$. For a total coloring with vertex colors $\phi$ put $A(v)=C(v)\cup\{\phi(v)\}$.
+Properness distinguishes incident edges, and, in a total coloring, adjacent vertices and an
+edge and either endpoint. In simple graphs an edge coloring is acyclic if every cycle uses at least three
+edge colors. Total acyclicity requires at least four colors on the vertices and edges of
+each cycle together. A coloring distinguishes adjacent vertices if the sets $C$ (respectively
+$A$) differ across every edge. Lists are sets of arbitrary labels. Throughout $D$ is an
+integer upper bound on maximum degree and logarithms are natural.
+
+\begin{theorem}[Distinguishing acyclic edge lists]\label{thm:edge}
+For each $E>0$ and all sufficiently large $D$, every finite simple graph $G$ with
+$\Delta(G)\le D$ and no isolated edge satisfies
+$\ch'_{aa}(G)\le\lfloor(1+E)D\rfloor$. Here $\ch'_{aa}$ is the least list size guaranteeing
+a proper, acyclic edge coloring that distinguishes adjacent vertices.
+\end{theorem}
+
+\begin{theorem}[Distinguishing acyclic total lists]\label{thm:total}
+For each $E>0$ and all sufficiently large $D$, every finite simple graph of maximum degree
+at most $D$ admits a proper total coloring from arbitrary lists of size $\lfloor(1+E)D\rfloor$
+on its vertices and edges in which $A(u)\ne A(v)$ on every edge $uv$, and every cycle has
+at least three edge colors and at least four colors in total.
+\end{theorem}
+
+\begin{theorem}[Edge lists at bounded multiplicity]\label{thm:multi}
+Fix an integer $m_0\ge1$ and $E>0$. For all sufficiently large $D$, every finite loopless
+multigraph of maximum degree at most $D$ and edge multiplicity at most $m_0$ admits a
+proper coloring from arbitrary edge lists of size $\lfloor(1+E)D\rfloor$ with no
+bichromatic vertex-simple cycle of length at least four. Degree counts edge copies.
+\end{theorem}
+
+In Theorem~\ref{thm:multi} a two-colored pair of parallel edges is permitted.
+All multigraph cycle tests below use its length-at-least-four convention.
+Section~\ref{sec:complete} also gives adjacent star distinction whenever the
+multigraph has no two-vertex component.
+
+All three thresholds are uniform in graph order and in the union of the lists.
+In Theorem~\ref{thm:edge}, both $\chi'_{aa}$ and $\ch'_{aa}$ are $(1+o(1))\Delta$ as
+$\Delta\to\infty$. In Theorem~\ref{thm:total} the same holds for the list total-acyclic
+and list distinguishing total-acyclic numbers $\ch''_a,\ch''_{aa}$, also if edge
+acyclicity is included in their definitions. Indeed, common lists at a vertex of maximum
+degree require $\Delta$ distinct edge colors, or $\Delta+1$ distinct total colors.
+An isolated edge is a component on two vertices with one edge.
+
+\paragraph{Previous bounds.}
+Zhang, Liu and Wang introduced adjacent strong edge coloring~\cite{zlw}.
+Hatami~\cite{hat} and Joret and Lochet~\cite{jl} obtained additive bounds for ordinary
+adjacent distinction at large maximum degree. Zhang et al.~\cite{zcl} introduced the
+total version, studied further by Coker and Johannson~\cite{cj} and Wu and Peng~\cite{wp}.
+Kwa\'sny and Przyby\l o~\cite{kp} give $\Delta+O(\sqrt\Delta\log^4\Delta)$
+for both edge and total distinction from lists. With edge acyclicity imposed as well,
+Liu, An and Gao~\cite{lag} give the general ordinary bound $32\Delta$.
+Shiu et al.~\cite[Theorem~5.1]{sczb} obtain $\Delta+301$ under large degree and
+girth hypotheses. Theorem~\ref{thm:edge} gives coefficient one for this simultaneous
+problem on unrestricted simple graphs and permits different lists at every edge.
+
+The additive acyclic edge coloring conjecture is due to Fiam\v{c}\'{\i}k~\cite{fiam}
+and Alon, Sudakov and Zaks~\cite{asz}. Alon, McDiarmid and Reed~\cite{amr} obtained a
+linear bound, and Esperet and Parreau~\cite{ep} obtained $4(\Delta-1)$ for $\Delta\ge2$.
+Kahn's asymptotic list bound concerns proper edge coloring~\cite{kahn}.
+Peng and Wu treat ordinary acyclicity in~\cite{aecc} and prove the arbitrary-list bound in
+Theorem~2 of their monograph~\cite{cfjm}, cited below as \CF. Sun and Wu~\cite{sw} and
+Li, Song and Miao~\cite{lsm} study total acyclicity under structural hypotheses.
+\CF\ Theorem~3 gives both cycle conditions on general simple graphs with a common
+palette. Here a fixed proper vertex coloring turns each three-colored total cycle into
+a system of prescribed adjacent edge pairs. This permits completion inside the original
+lists by a single variable local lemma.
+
+Conflict-free matching theorems give control of almost-perfect matchings and their
+statistics~\cite{gjkkl,dp,jms}. We use two specific estimates of \CF. Its Theorem~1(a)
+controls prescribed assignments jointly with vacancies. Its Theorem~1(c) retains a density
+of individually safe choices independent of the short-cycle cutoff. Adjacent distinction
+requires the sharp constant in the first estimate. Parallel edges require a change in the
+experiment underlying the second. We first describe the distinguishing constraints, then
+prove the sampling law and the erasure and completion estimates common to the three results.
+
+\section{Witnesses for adjacent distinction}\label{sec:stars}
+Write $m$ for the fixed multiplicity bound, with $m=1$ in
+Theorems~\ref{thm:edge} and~\ref{thm:total}. Set
+\[
+ \alpha=1+\min(E/2,1/4),\quad Q=\lceil\alpha D\rceil,\quad
+ a=1-\alpha^{-1},\quad \rho=(1+\alpha^{-1})/2,\quad \kappa=a/10.
+\]
+The positive constant $c$ separating the two degree ranges will be chosen in
+Section~\ref{sec:constants}. Each edge is a \emph{job}, and $(e,i)$ denotes its assignment
+to label $i$. A \emph{pin} prescribes one such assignment.
+
+In the total problem first choose $\phi$ greedily from the vertex lists, whose sizes
+exceed $D$ for large $D$. Remove $\phi(u),\phi(v)$ from $L(uv)$.
+
+\paragraph{Small stars.}
+Orient each comparison between adjacent vertices of equal degree $2\le d<cD$ once.
+At each vertex fix a cyclic ordering of its edges. For $u\to v$ use the successor $e$
+of $uv$ at $u$ as witness. Require its color to differ from every color at $v$.
+Properness deals with $uv$ itself. Join $e$ in a graph $F$ on the jobs to every
+$f\in\partial v\setminus\{uv\}$ whose inequality is not already forced by incidence.
+In the total problem also delete $\phi(v)$ from $L(e)$. A job is a successor at most
+once per endpoint, and is tested against at most one witness per incoming comparison at
+each low endpoint. Thus
+\begin{equation}\label{eq:F}
+ \Delta(F)\le 2cD+2cD=4cD .
+\end{equation}
+This counts witnesses whose other endpoint has high degree. Each original edge list loses
+at most four entries. Since $\lfloor(1+E)D\rfloor-4\ge Q$ eventually, truncate all
+remaining edge lists to exactly $Q$. In the pure multigraph edge problem just truncate.
+
+The outer edges of internally disjoint paths $w_1u_i u'_i w_2$ illustrate the choice of
+witness. Give the two outer edges of path $i$ the same color, distinct across paths.
+If the hubs have high degree, erasing all edges induced by the low vertices can leave
+only the middle edge of each path to be colored. Every choice at that edge gives the same
+star at $u_i,u'_i$. Our inequality compares the two outer edges directly.
+
+\paragraph{Large stars.}
+Let $\Phi$ denote the partial coloring before any erasures described below. It has the
+following property by \cf{Theorem~1(a), (1.1)} for simple graphs. For compatible
+prescriptions on $s\le D^\theta$ assignments, their joint inclusion probability is at most
+$((1-\xi+o(1))/Q)^s$, uniformly, with fixed $\xi,\theta>0$. At an equal-degree edge
+$uv$ of degree $d\ge cD$, remove $uv$ from both partial stars and let $Z$ count the
+common colors. Properness identifies each such color with a unique ordered pair of jobs,
+one from each reduced star. The two sets of jobs are disjoint. In an ordered tuple of $t$
+different common colors all $2t$ jobs are distinct. At each step there are at most $d^2$
+job pairs, and their list intersection has size at most $Q$. Incompatible prescriptions
+contribute zero. Consequently
+\begin{equation}\label{eq:star}
+ \EE(Z)_t\le\left[d^2Q\left(\frac{1-\xi+o(1)}{Q}\right)^2\right]^t
+ \le [(1-9\kappa)d]^t .
+\end{equation}
+Here $(z)_t=z(z-1)\cdots(z-t+1)$, $d/Q\le1/\alpha=1-10\kappa$,
+and the error is uniform before raising the base to the $t$th power. The path estimate
+with base $\rho/D$ would give at $d=D$ the limiting coefficient
+$\alpha\rho^2=1+(\alpha-1)^2/(4\alpha)>1$.
+
+Take $k=\lceil100(\log D)^3\rceil$ and $t=\lceil(200/\kappa)(\log D)^3\rceil$.
+Eventually $2t\le D^\theta$, $t\le\kappa cD$, and, on
+$Z>(1-6\kappa)d$, every factor of $(Z)_t$ exceeds $(1-7\kappa)d$.
+The ratio $(1-9\kappa)/(1-7\kappa)$ is at most $\exp(-2\kappa)$.
+Thus the failure probability is at most $\exp(-2\kappa t)\le10^{-k}$.
+Write $b(v)$ for the number of incident blanks after all erasures.
+If $b(u),b(v)\le2\kappa d$, every completion satisfies
+\[
+ |C(u)\cap C(v)|\le 1+Z+b(u)+b(v)\le1+(1-2\kappa)d<d .
+\]
+A common color either lies on $uv$, already appeared on both reduced stars, or was
+added at a blank endpoint. In the total case the vertex colors can add at most two
+further common labels, giving $3+(1-2\kappa)d<d+1$ for $d\ge cD$ and large $D$.
+Unequal degrees give different set sizes. On a $K_2$ the common edge color differs
+from both distinct vertex colors, so total distinction holds there as well.
+
+\Needspace{8\baselineskip}
+\paragraph{Reciprocal pairs.}
+Read a properly totally colored cycle as the cyclic word of alternating vertices and
+edges. Three successive letters are pairwise distinct, whether the middle letter is an
+edge or a vertex. With only three colors the next letter must equal the one three
+places earlier. In particular $3$ divides the cycle length and each consecutive path
+$u,v,w$ satisfies
+\begin{equation}\label{eq:rec}
+             \Phi(uv)=\phi(w),\qquad \Phi(vw)=\phi(u).
+\end{equation}
+Indeed the respective positions in the word differ by three. We shall exclude every
+pair satisfying \eqref{eq:rec}. Given an old edge $uv$ and the meeting endpoint $v$,
+its partner must carry $\phi(u)$, so properness gives at most one possible partner
+there. A realized pair therefore intersects at most two other realized pairs.
+Figure~\ref{fig:witness} shows the two kinds of star comparison, this local obstruction,
+and the sampling unit used for parallel copies.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=.95cm,y=.83cm,font=\small,
+ pt/.style={circle,fill=ink,inner sep=1.45pt}, ed/.style={draw=ink,thick},
+ arm/.style={draw=teal,very thick},cmp/.style={draw=ochre,thick,densely dashed}]
+ \draw[gray!40] (7,-.65)--(7,5.2) (.1,2.26)--(14.25,2.26);
+ \node[anchor=west,text=ink,font=\small\bfseries] at (.2,4.88) {Large stars};
+ \node[anchor=west,text=ink,font=\small\bfseries] at (7.35,4.88) {Small stars};
+ \draw[ed] (2.05,3.45)--(4.55,3.45);
+ \foreach \y in {2.68,4.20}{\draw[ed] (2.05,3.45)--(.6,\y) (4.55,3.45)--(6,\y);}
+ \draw[arm] (2.05,3.45)--node[pos=.84,above] {$i$} (.5,3.45)
+ (4.55,3.45)--node[pos=.84,above] {$i$} (6.1,3.45);
+ \node[pt,label=below:$u$] at (2.05,3.45) {}; \node[pt,label=below:$v$] at (4.55,3.45) {};
+ \draw[arm] (7.7,3.45)--node[pos=.18,above] {$e$}(9.2,3.45);
+ \draw[ed,-{Stealth[length=4pt]}] (9.25,3.45)--(11.4,3.45);
+ \draw[ed] (11.45,3.45)--(13,4.13) node[right] {$f_1$}
+ (11.45,3.45)--(13,2.84) node[right] {$f_2$};
+ \draw[cmp] (8.45,3.48) .. controls (9.20,4.45) and (11.45,4.51) .. (12.42,3.90);
+ \draw[cmp] (8.45,3.42) .. controls (9.20,2.52) and (11.45,2.54) .. (12.42,3.03);
+ \node[pt,label=below right:$u$] at (9.2,3.45) {}; \node[pt,label=below left:$v$] at (11.45,3.45) {};
+ \node[anchor=west,text=ink,font=\small\bfseries] at (.2,1.86) {A reciprocal pair};
+ \node[anchor=west,text=ink,font=\small\bfseries] at (7.35,1.86) {One endpoint pair and label};
+ \draw[arm] (.85,.55)--node[above] {$\phi(w)$} (3.25,.55);
+ \draw[ed] (3.25,.55)--node[above] {$\phi(u)$} (5.65,.55);
+ \foreach \x/\v in {.85/u,3.25/v,5.65/w}{\node[pt,label=below:$\v$] at (\x,.55) {};}
+ \draw[ed] (8.05,.55) to[bend left=23] (10.25,.55)
+ (8.05,.55) to[bend right=23] (10.25,.55);
+ \draw[arm] (8.05,.55)--(10.25,.55);
+ \node[pt,label=below:$u$] at (8.05,.55) {}; \node[pt,label=below:$v$] at (10.25,.55) {};
+ \node[align=left,anchor=west,font=\footnotesize] at (10.65,.58)
+ {each copy with probability $p$\\none with probability $1-bp$};
+\end{tikzpicture}
+\caption{A shared label gives one pair in the factorial moment. The dashed links at a small star
+join the successor $e$ to its inequality partners in $F$. The lower panels show two
+forced edge labels in a total coloring and one sampled member of a parallel class of size $b$.}
+\label{fig:witness}
+\end{figure}
+
+\section{Sampling parallel classes and inspecting a job}\label{sec:sample}
+A short conflict is the set of labeled assignments on a vertex-simple alternating
+cycle of even length $4\le j<g$, where $g$ is a fixed multiple of six. Write $J$ for these
+even ranks. Each assignment $x=(uv,i)$ uses its job and the two resources $(u,i),(v,i)$.
+A compatible set uses each resource at most once. Conflicts are compatible, distinct
+sets. They are inclusion-minimal since a proper subset of the edges of a simple cycle
+contains no cycle. Each job has degree $Q$ in this system, other resources have degree at most
+$D$, and any two distinct resources have codegree at most $m$. Two resources of the
+same color can occur together only on a copy of their endpoint pair.
+
+Deleting one assignment of an alternating cycle leaves a path. Its ends determine the
+missing endpoint pair and the less frequent of its two colors determines the missing
+label. Two copies of the same pair with the same label can thus have identical links.
+For instance, double one edge of a clique of order $D$ with common lists. For a fixed
+even $j$ and either copy with label $i$, the common petals number
+$(Q-1)(D-2)_{j-2}$, on orienting the missing pair once. This has order $QD^{j-2}$.
+It exceeds the common-link allowance in \cf{Theorem~1(c)}. The following sampling law
+removes the problematic pair before conflict factors are built.
+
+\subsection{Counts and pruning}
+A gap of $u\ge1$ edges between two specified distinct vertices has at most $mD^{u-1}$
+fillings, by choosing the first $u-1$ jobs and then a copy of the last pair
+(\cf{(5.1)} with rank two). Thus one pin in a rank-$j$ cycle has at most $mQD^{j-2}$
+extensions. Orient this pin once and obtain the other label from the first edge of the
+return. For $2\le b<j$ pins fix their order and orientations in $O_g(1)$ ways. If both
+labels are known, at least one nonempty gap has to close, giving $O_{g,m}(D^{j-b-1})$.
+If only one label is known, there are $b$ positive gaps since the pins have the same
+parity. A list on a specified new edge supplies the second label. The bound is then
+$O_{g,m}(QD^{j-2b})=O_{g,m}(D^{j-b-1})$. For fixed $g,m$ these bounds give (H2), (C2) and (C3) of \CF\ with
+$\beta=1/2$ for large $D$. The short-conflict host has no binary factors, as
+required for the inspection estimate.
+Both $F$ and reciprocity will be enforced by erasure and completion.
+
+Here are the calendar and sampling scales, with notation distinguishing the sample
+degree $d_s$ from a ground degree. Put $\Gamma'=2m+1$, let $0<\xi<1/8$,
+$\zeta=\xi/8$, $\tau=1-\xi$, and take integers $K,R$ with
+\begin{align}
+ K&\ge (2/\xi)^3\exp\left(16\Gamma'\sum_{j=2}^g2^{j-1}\right),\qquad K/R\le1/4,
+ \nonumber\\[-2pt]
+ \frac{(1+\zeta)K+(1+\zeta)^2K^2/2}{R}&\le \xi/4. \label{eq:calendar}
+\end{align}
+With $\beta=1/2$, the scales used in \cf{Lemma~2.1} are
+\begin{align*}
+ t_0&=2R+4,\quad T=10t_0+10,\quad T'=10t_0+30,\\
+ B&=(g+1)(T'+4),\qquad A=10(g+2)(T'+4),\\
+ \nu&=1/[48(B+1)],\qquad \theta_0=\min\{\nu/4,1/[48(A+1)]\},\\
+ d_s&=\lfloor D^\nu\rfloor,\qquad p=d_s/Q .
+\end{align*}
+Partition all assignments into classes $(\{u,v\},i)$, allowing lists to differ across
+copies. Independently in each class of size $b\le m$, choose each individual member with
+probability $p$ and choose none with probability $1-bp$. Eventually $d_s>K$ and $mp<1$. A set of
+$s$ distinct names has inclusion probability $p^s$ if it uses different classes, and
+zero otherwise. Call such a set using different classes \emph{realizable}. At any one
+resource $v$ the initial degree is a sum of independent Bernoulli indicators, one
+per contributing class, each with success probability $p$ times its number of members
+through $v$. Its mean is $d_s d_v/Q$, where $d_v$ is the original resource degree.
+
+Form the incidence graph with assignment nodes, their resource nodes, and one factor
+node for each conflict wholly present, adjacent to its members. Delete all assignments on
+simple incidence circuits of length at most $T$, and rebuild the induced incidences.
+Next delete each assignment that meets a resource of degree greater than $(1+\zeta)d_s$
+or belongs to more than $4\Gamma'd_s^{j-1}$ factors of some rank $j$. Rebuild once more,
+obtaining $S_*$. The remaining incidence graph has girth greater than $T$ and obeys both
+caps. We need a lower bound for the retained degree and a second bound for use before
+inspecting a job.
+
+\Needspace{14\baselineskip}
+\begin{lemma}[Circuits on realizable names]\label{lem:witness}
+Fix a resource $v$ and a prefix $U$ of $n$ named assignments. A record names a root
+$x_0\ni v$, $x_0\notin U$, and a directed simple incidence circuit of length at most
+$T'$ through $x_0$ or through a conflict $h$ containing $x_0$. In the latter case
+expose $h$ first. Name every member of every traversed factor, including $h$.
+For $\pi=p$ or $2p$ the sum, over records with realizable union with $U$, satisfies
+\begin{equation}\label{eq:witness}
+ \sum_W\pi^{|W\setminus U|}
+ \le C(n+B+3)^A(Q\pi)^B D^{-1}.
+\end{equation}
+Here $W$ in the exponent denotes its assignment set, and $C$ may depend on the fixed
+parameters. At a specified resource, except with probability $\exp(-D^{\Omega(1)})$,
+\begin{equation}\label{eq:degree}
+ |d_*(v)-d_s d_v/Q|\le\zeta d_s .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start with the induced incidence graph on $U$, adding $v$ as an isolated name if needed.
+Expose the root at $v$. A resource step exposes an exit assignment. A conflict step
+chooses the whole factor and designates an exit. If a circuit goes through $h$, first
+expose $h$ from $x_0$ and one circuit member of $h$, and follow the circuit back to
+$h$. At every stage include \emph{all} incidences on the names so far. A step with $l$
+new assignments costs $O(D^l)$ choices after old indices are fixed, by the preceding
+degree and pin counts. The following list identifies every possible extra attachment
+and charges it at $O(D^{l-1})$.
+
+At a root or resource step, a second old resource costs at most $m$ choices. If a
+conflict is completed, all its other members were old. The bound with $j-1$ pins
+gives $O(1)$ possible new assignments. Otherwise the new assignment and its fresh
+resources attach solely at the specified resource.
+
+At a growing conflict, two or more old members already give the saving by the
+multiple-pin bound. Suppose its only old member is $x$ and write the factor as
+$\{x\}\cup Z$, $l=|Z|=j-1$. A member of $Z$ hitting an old resource has at most
+$Q$ choices, and completing with it and $x$ pinned costs $O(D^{j-3})$.
+Members of $Z$ have pairwise disjoint resources, since the factor is compatible.
+Consider any other newly completed factor meeting old and new assignments, with old
+members $P$ and new members $Z'\subseteq Z$. If $0<|Z'|<l$, first choose $Z'$ in
+$O(D^{|Z'|})$ ways using $P$, then complete the traversed factor from
+$\{x\}\cup Z'$ at cost $O(D^{l-|Z'|-1})$. If $Z'=Z$ and $|P|\ge2$, complete from
+$P$ at cost $O(D^{l-1})$. If $Z'=Z$ and $P=\{y\}$, distinct factors would require
+$y\ne x$ with a common rank-$j$ petal. Its path fixes the endpoint pair and missing
+label, so $x,y$ would occupy the same class. This is impossible for a realizable union.
+There is no factor entirely inside $Z$, by minimality.
+
+In the absence of a saving, each growing step therefore attaches a tree at precisely
+one old node. A step with zero growth preserves all induced incidences.
+Even if the initial prefix contains circuits, every circuit at the end then lies in
+the initial graph. Neither the new root nor a factor containing it was present there.
+This proves that a saving occurs, also for a prefixed factor on a circuit missing
+the root. Old pins from previous records are covered by exactly the same argument.
+There are at most $T'+4$ steps, at most $B$ new names, and at most $2g+4$ old indices
+per step to specify pins of the traversed and extra factors, an exit and an incidence.
+Each named assignment has three resource indices, and positions, ranks and directions
+cost a constant per step. These choices fit $(n+B+3)^A$. Multiplying the growth
+bounds by $\pi^l$, with $1\le Q\pi$ and $D\le Q$, proves \eqref{eq:witness}.
+
+Put $b_*=\lfloor D^{\theta_0}\rfloor$. For $n\le Bb_*$ the right side of
+\eqref{eq:witness} is at most $D^{-1/2}$ eventually, since
+$A\theta_0+B\nu<1/24$. Losing a fixed positive fraction of $d_s$ roots to circuits
+gives an ordered sequence of $b_*$ records, each with root outside the preceding
+union, as $Bb_*=o(d_s)$. Their successive weights multiply to $\pi^{|\cup W|}$,
+an upper bound on the inclusion probability whenever the underlying sample has that
+pin bound. Summing successively bounds the probability by $D^{-b_*/2}$.
+This uses no conditional independence of extensions.
+
+The Bernoulli degree bound gives deviation at most $\zeta d_s/2$ at $v$, with
+failure $\exp(-\Omega_\zeta(d_s))$. The upper tail above $(1+\zeta)d_s$ at any
+resource on the at most $Q$ candidates at $v$ has the same bound after a union.
+After circuit pruning, two factors at a candidate have disjoint petals, since a
+shared child would give an incidence circuit of length four. Conditional on initially
+sampling the candidate, any family of $b_j=\lfloor4\Gamma'd_s^{j-1}\rfloor+1$
+disjoint petals has inclusion probability at most $p^{(j-1)b_j}$ because a repeated
+class gives zero and distinct classes are independent. The sum over unordered
+families is at most
+\[
+ \frac{(\Gamma'D^{j-1}p^{j-1})^{b_j}}{b_j!}\le(\mathrm e/4)^{b_j}.
+\]
+This bounds rejection by the cap without conditioning on previous pruning. Union over
+$Q$ candidates and the fixed ranks, and use the circuit estimate for the loss
+$\zeta d_s/2$. These bounds prove \eqref{eq:degree}.
+\end{proof}
+
+\subsection{The selection law}
+Conditional on $S_*$ use the willingness process of \cf{Lemma~3.1}. Each retained
+assignment has its own independent time (mass $K/(Rd_s)$ at each of $R$ rounds,
+the rest at infinity) and independent uniform acceptance coin. A proposal tests all
+incident resources and factors. A member signals at its proposal time or by earlier
+willingness towards that factor, meaning acceptance with that one test omitted.
+Resources require no other signal, and conflicts require at least one nonsignaling
+other member. The deterministic coin thresholds of that lemma give selection
+probability $\tau/d_s$ by the final round, and the decisions read tapes within
+incidence distance $t_0$. The only fixed-host hypotheses are the girth and the two
+caps just proved, assignment size three, and \eqref{eq:calendar}. The selected
+assignments form a matching containing no entire conflict. Denote its edge coloring by $\Phi$.
+
+For clarity, let $P$ be compatible pins and $H$ be vacant jobs disjoint from their jobs,
+with $n=|P|+|H|\le D^{\theta_0}$. No assignment covers two jobs. Hence the
+shared-vacancy set in \cf{Lemma~3.2, (3.1)} is empty. On a retained host containing
+$P$ that formula at final time gives the product of the upper bases
+\[
+ \frac{\tau}{d_s}+\frac{nK^2}{d_s^2}\quad\text{per pin},\qquad
+ \min\{1,\,1-d_*(v)\tau/d_s+nK/d_s\}\quad(v\in H).
+\]
+A missing pin has probability zero on that host. Intersect with \eqref{eq:degree}
+at $H$, and bound initial inclusion of $P$ by $p^{|P|}$. Since $n/d_s=o(1)$,
+integration gives bases $(\tau+o(1))/Q$ and $1-\tau+\zeta+o(1)$, respectively.
+The exceptional probability is $|H|\exp(-D^{\delta})$ for a fixed $\delta>0$
+after decreasing its exponent. Restrict to $n\le D^\theta$ with
+$0<\theta<\min(\theta_0,\delta/2)$. A nonempty comparison product is at least
+$\exp(-O(D^\theta\log D))$, so one uniform $o(1)$ enlargement absorbs the exception.
+For $H=\varnothing$ no exception arises. We obtain the following unconditional estimate for the class sample,
+corresponding to \cf{(1.1)}.
+\begin{equation}\label{eq:joint}
+ \Pr(P\subseteq\Phi,\ H\text{ vacant})\le
+ \bigl((1-\xi+o(1))/Q\bigr)^{|P|}(\xi+\zeta+o(1))^{|H|}.
+\end{equation}
+In particular, for fixed small $\eta>\xi+\zeta$, the bases may be enlarged to
+$p_*=\rho/D$ and $\eta$. These are bounds for entire prescriptions in the real
+experiment, before any later erasure decisions.
+
+\subsection{Inspection, including occupied parallel classes}
+At any job $e$ let $\Safe(e)$ consist of the original $Q$ choices that preserve
+properness and all short conflicts on removing the job's own assignment from $\Phi$.
+Put
+\[
+ \Lambda_j=m\ \ (j\in J),\quad \Lambda_j=0\ \ (j\notin J),\qquad
+ \Lambda_*=\frac m{\alpha-1},\qquad H_*=(a/2)^2\exp(-10\Lambda_*).
+\]
+The one-pin estimate gives $\sum_{j\in J}\Lambda_j\alpha^{-(j-2)}\le\Lambda_*$
+by a geometric series. We claim that for $0<\sigma\le H_*/64$,
+\begin{equation}\label{eq:safe}
+    \Pr\{|\Safe(e)|<4\sigma Q\}\le\exp(-D^{\Omega(1)}).
+\end{equation}
+For $m=1$ this is \cf{Theorem~1(c), (1.3)}. We prove it for the class sample.
+
+Inspect the $Q$ entries at $e$ by independent Bernoulli-$p$ trials independent of
+the entire real experiment. Before building the auxiliary incidence graph, discard
+every inspected root whose class is occupied in the initial real sample, including
+an exact coincidence. The number originally inspected has mean $d_s$. The losses
+are independent across colors and have mean at most $mQp^2=o(d_s)$, since
+the two experiments are independent and a class has size at most $m$. Chernoff
+bounds give at least $13d_s/16$ original inspections and at most $d_s/32$ losses,
+except with probability $\exp(-\Omega(d_s))$.
+
+Adjoin the remaining inspections to the real \emph{initial} sample. This union is
+realizable, including across distinct inspectors. To bound inclusion of $s$ names, distribute their origins between the real and
+original inspection samples in $2^s$ ways. Each split costs at most $p^s$, giving
+the union bound $(2p)^s$. Build all induced
+incidences on the filtered union. Discard a virtual root on a circuit of length
+at most $T'$ or belonging to a conflict on such a circuit.
+Lemma~\ref{lem:witness} at $\pi=2p$ bounds a loss of $d_s/32$ by stretched-exponential
+probability. Thus at least $3d_s/4$ roots survive.
+
+For each non-job resource of any candidate the real sampled degree has mean
+at most $Dp\le(1-a)d_s$. With stretched-exponential failure probability, all
+at most $2Q$ such degrees are at most $(1-3a/4)d_s$. At a surviving virtual root
+count the rank-$j$ factors with all children in the real pruned host. Two such
+factors at the root have disjoint petals. Before pruning the total weight of one
+real petal is bounded by
+\[
+ mQD^{j-2}p^{j-1}\le M_j:=m\alpha^{-(j-2)}d_s^{j-1}\qquad(j\in J).
+\]
+The disjoint-family sum for $\lfloor4M_j\rfloor+1$ petals is bounded by
+$(\mathrm e/4)^{\lfloor4M_j\rfloor+1}$, using the unconditional real pin bound.
+This test can be made at every candidate before the inspections. Summing over
+$Qg$ tests proves the cap $4M_j$ with stretched-exponential failure.
+
+Fix the two samples and their pruning decisions. These reveal no time or coin on the
+real host. Test a virtual root by requiring its two non-job resources to have no
+real selection and each counted factor to have an unselected child. The resource
+groups read tapes to distance at most $t_0+1$ from their resource, and a factor
+child to distance $t_0$ from the child. All coefficients are the fixed real
+coefficients. To see that the tested groups use disjoint tapes, suppose two read the same tape.
+The connecting paths through the real host lead to the following five possibilities.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Two resource groups of one root give a real path of length at most $2t_0+2$
+between distinct resources. Close it through the virtual root.
+\item A resource and a child of a virtual factor give a real path from the resource
+to the child. Close it through the factor and the root, in at most $2t_0+4$ steps in total.
+\item Two children of one virtual factor give a real path between distinct members.
+Closing it through their factor produces a circuit even when it misses the root.
+\item Children of different factors at one root give a real path, possibly of length
+zero. The two distinct factors and the root close this path.
+\item For distinct roots at $e$, follow the two non-job branches to the shared tape.
+If a branch meets the job, truncate at the first return and close by that root's
+job incidence. Otherwise take a simple path between the roots and close through $e$.
+A conflict cannot contain two assignments at that job.
+\end{enumerate}
+The virtual roots and their factors are absent from the real host. Each circuit
+above has length at most $2t_0+8\le T'$ and contains a tested root or one of its
+factors. Survival excludes every case.
+
+A resource group succeeds with probability at least
+$1-(1-3a/4)\tau\ge3a/4$. A rank-$j$ factor fails with probability
+$(\tau/d_s)^{j-1}$ by the disjoint child tapes and \cf{Lemma~3.1}. Multiplication
+therefore gives success at each root with probability at least
+\[
+ (3a/4)^2\prod_{j\in J}(1-(\tau/d_s)^{j-1})^{4M_j}
+ \ge (a/2)^2e^{-10\Lambda_*}=H_* ,
+\]
+using $\log(1-x)\ge-2x$ for $0\le x\le1/2$. Both non-job resources passed, and any selected blocking petal would have been
+tested. Thus success implies safety after removing $e$'s own choice. Independence across surviving roots and Chernoff's bound
+now give at least $H_*d_s/3$ successes with stretched-exponential failure.
+
+Finally, condition only on the real experiment. The \emph{original} independent
+inspectors hit a binomial number of safe choices with mean $p|\Safe(e)|$.
+On $|\Safe(e)|<H_*Q/8$, Markov's inequality bounds the chance of at least
+$H_*d_s/3$ such hits by $3/8$. Every successful test is an original safe hit.
+Thus $(5/8)\Pr(|\Safe(e)|<H_*Q/8)$ is bounded by the total failure probability
+above. Since $4\sigma\le H_*/16$, this proves \eqref{eq:safe}.
+
+\section{Budgets and whole-witness erasure}\label{sec:constants}
+We give one choice of constants to make both the relative and the absolute blank
+bounds explicit. Set
+\begin{align}
+ \sigma&=(a/2)^2\,4^{-\lceil10m/(\alpha-1)\rceil}/64,\quad
+ C_X=100m/(1-\rho),\quad b_0=\sigma^2/256,\nonumber\\
+ w&=\sigma/(64m),\qquad
+ r_0=\sigma^2/[10^5m(1+C_X)].\label{eq:budgets}
+\end{align}
+Since $\mathrm e<4$, this choice has $\sigma\le H_*/64$ before $g$ is chosen.
+Choose an even $h\ge6$ with $4m\sum_{j\ge h}j\rho^{j-2}<b_0/40$. Put
+\[
+ C_h=10m+4m\sum_{j=4}^{h}j,\quad B_0=\min(w,b_0)/40,\quad
+ \epsilon=r_0/16,\quad
+ c=\frac{\min\{\epsilon,\kappa,\sigma,B_0/(1+C_h)\}}{4096}.
+\]
+Take $u_0=\min(\epsilon,\kappa c)$ in a distinguishing problem and
+$u_0=\epsilon$ for pure edge acyclicity. Fix
+\[
+ \gamma=u_0/8,\qquad z=u_0/32,\qquad \eta=B_0/(8C_h),\qquad
+ \tail(n)=\sum_{j\ge n}\rho^j=\frac{\rho^n}{1-\rho}.
+\]
+Choose $g\ge h$, divisible by six, so that
+\begin{equation}\label{eq:cutoffs}
+ 4m\tail(g-1)<\sigma/40,\qquad 4m\tail(g)<z/40,\qquad
+ 8mC_h\tail(g)<B_0/8 .
+\end{equation}
+Finally take $\xi=\min(1/16,\gamma/32,\eta/32)$, $\zeta=\xi/8$, choose the calendar
+in \eqref{eq:calendar}, and take $D$ sufficiently large. Thus $h,C_h$ precede $c$,
+$c$ precedes the original vacancy and cycle budgets, and the safe density precedes
+both cutoffs. All these constants are independent of the graph and its labels.
+
+Use the scales of \cf{(5.2)},
+\[
+ L=16\lceil(\log D)^2/16\rceil,\qquad
+ k=\lceil100(\log D)^3\rceil,\qquad M=100k(L+4).
+\]
+Any $k$ records in the moment calculations below mention at most $M$ jobs or
+assignments and $O(M)$ vertices and labels. Each record needs at most two traversals
+of length at most $2L+2$ and a bounded number of extra jobs.
+In particular $M\le D^\theta$ eventually. The order $t$ in \eqref{eq:star} is used
+in a separate test. We use the product upper bound $p_*^{|P|}\eta^{|H|}$ from
+\eqref{eq:joint} for each compatible union of prescriptions.
+
+\subsection{Alternating paths and cycles}
+For distinct $x,y$ let $X_{xy}(l)$ count simple alternating $x,y$-paths in $\Phi$
+of lengths $l$ through $2L+2$. Let $Z_v$ count alternating cycles through $v$ with
+length in $[g,L]$. Let $\mathcal P_v(n)$ be the set of unordered color pairs on
+alternating simple paths of length $n$ starting at $v$. The next bounds extend
+\cf{Lemma~5.1, (5.3)} to edge copies.
+\begin{lemma}\label{lem:paths}
+For $2\le l\le2L+2$,
+\[
+ \EE X_{xy}(l)^k\le[4mD\tail(l)+o(D)]^k,\qquad
+ \EE Z_v^k\le[4mD\tail(g)+o(D)]^k .
+\]
+For $n=L,L/2,L/8$, $\Pr(|\mathcal P_v(n)|>201k^2)\le10^{-k}$.
+\end{lemma}
+\begin{proof}
+In an ordered $k$-tuple retain positions introducing a new label. For a counted
+pair choose a geometric witness by a fixed order. Each omitted position chooses an
+old pair from at most $\binom{2k}{2}$ possibilities. In a proper two-color graph each
+component is a path or a cycle, including a possible digon. A pair therefore gives
+at most one cycle through $v$ and at most two simple paths between $x,y$. If the
+sum of extension weights at a retained position is $W$, expansion over retained
+positions bounds the moment by $(W+2\binom{2k}{2})^k$, with the factor two unnecessary
+for pair or cycle counts. Indeed, fix witnesses for the retained positions, bound
+omitted choices in each realization, and apply \eqref{eq:joint} to the union of the
+retained pins once. Each new pin pays $p_*$.
+
+At length $j$, paths with both ends fixed or cycles rooted at $v$ have at most
+$mD^{j-1}$ geometries. For two new labels choose them from two geometrically
+specified edges of opposite parity, at cost at most $Q^2$. This contributes at most
+$4mD\rho^j$. For one new label and no shared assignment the label cost is at most
+$4kQ$, contributing $O_m(k)\rho^j$. Here and below $Q\le2D$.
+
+If $b\ge1$ assignments are shared, all are on the old parity. Choose their positions,
+orientations and prefix names in at most $(2Mj)^b$ ways, allowing an extra $2j$
+for a cycle start and orientation. On a cycle ignore the root condition. The $b$
+positive gaps have at most $m^bD^{j-2b}$ fillings. On a path with prescribed ends
+there are at least $\max(1,b-1)$ positive gaps, including the outer ones when
+nonempty. When $b=1$, $j\ge2$ guarantees one. Their fillings number at most
+$m^{b+1}D^{j-b-\max(1,b-1)}$. In each case multiply by $4kQp_*^{j-b}$.
+For cycles the sum is polylogarithmic since $\sum_{b\ge1}(2mMj/D)^b=O(mMj/D)$.
+For paths the $b=1,2$ terms are polylogarithmic, and the $b\ge3$ tail is bounded by
+the first such term times $(1-2mM(2L+2)/D)^{-1}$. These estimates still give
+$o(D)$ after summing over $j\le2L+2$. The endpoints of a positive gap are distinct
+on a valid path or cycle, and an incompatible identification supplies zero choices.
+
+For a path starting at $v$ the no-overlap weight is $O(Q^2)\rho^n$.
+With $b$ shared pins close the $b-1$ internal gaps and grow the outer gaps freely
+from their fixed ends, relaxing the root condition. For fixed positions and oriented
+pins this costs at most $m^{b-1}D^{n-2b+1}$. As $n$ is even, $b\le n/2$.
+Including pin choices, labels and the $n-b$ new assignments gives at most
+\[
+ O(Q^2Mn)\rho^{n/2}\sum_{b\ge1}(2mMn/D)^{b-1}=o(1).
+\]
+The decay holds already at $n=L/8$. The omitted positions now contribute at most
+$\binom{2k}{2}<2k^2$ per position. Markov's inequality proves the last assertion.
+\end{proof}
+
+The choices of $C_X$ and $g$ and Markov's inequality give failure probability at most
+$10^{-k}$ for each of $X_{xy}(2)\le C_XD$, $X_{xy}(g-1)\le\sigma D$, and
+$Z_v\le zD$ at a specified pair or vertex. We use the first two tests only at
+pairs of ground distance at most two.
+
+\subsection{Incident blanks}
+Make all marks from the \emph{same} coloring $\Phi$. Mark every edge of every
+alternating cycle of length in $[g,L]$ and every edge of every alternating
+vertex-simple $L$-path. Where $F$ is imposed, mark both jobs of each equal-colored
+$F$-pair. In the total problem also mark both jobs of every realized reciprocal
+pair. Erase the union to give $\Phi_1$. No old alternating run on a simple path
+has length $L$. An alternating vertex-simple cycle longer than $L$ contains an erased
+path, one in $[g,L]$ was marked directly, and a shorter one was forbidden by a sampling factor.
+
+Here are separate estimates at a vertex $v$ of arbitrary degree $d_v^G=|\partial v|$.
+Each job has original resource degree $Q$. For simple graphs \cf{Theorem~1(a), (1.2)}
+at the incident jobs, with $\omega_0=\gamma/8$, bounds initial blanks by
+$\xi d_v^G+(\zeta+\omega_0)D<\gamma D$ with stretched-exponential failure.
+For the class sample the same required upper tail follows directly from
+\eqref{eq:joint} with vacancy base $\xi+\zeta+o(1)<\gamma/8$.
+For $l=\lfloor D^{\min(\theta,1/2)}/2\rfloor$ the $l$th factorial moment of
+these blanks is at most $[(\gamma/8)D]^l$. Above $\gamma D$ it is at least
+$(\gamma D-l)^l$, giving stretched-exponential failure. If the star is smaller
+than the threshold the event is empty. Cycle erasure marks at most $2Z_v\le2zD$
+incident jobs. Every vertex on an $L$-path sees at least $L/2$ consecutive edges
+in one direction. Each pair in $\mathcal P_v(L/2)$ accounts for at most two incident
+jobs. The path erasure costs at most $402k^2$. These are the three contributions in
+\cf{(5.4)} for the graph list construction, which we also use after fixing the vertex colors.
+
+Let $Y_v$ count incident jobs marked by $F$. Choose one partner per such job.
+Different incident jobs have distinct colors, hence their equal-color pairs are
+job-disjoint. One ordered choice has total weight at most
+\[
+ d_v^G\,4cD\,Qp_*^2\le8c\,d_v^G .
+\]
+Set $T_v=\min\{\epsilon D,\,(\kappa/4)\max(d_v^G,cD)\}$. On $Y_v>T_v$
+there are at least $(T_v/2)^k$ ordered distinct choices eventually, since
+$T_v$ has a fixed positive linear lower bound. The joint weight for disjoint
+pairs is bounded by the product of their pin weights. Thus
+\[
+ \Pr(Y_v>T_v)\le
+ \big[16c\max\{1/\epsilon,4/\kappa\}\big]^k\le 10^{-k}.
+\]
+Thus $Y_v\le\kappa\max(d_v^G,cD)$ except on the stated event, including below $cD$.
+
+For reciprocal erasure let $s$ incident jobs be marked. Their witnessing pairs
+number at least $\lceil s/2\rceil$. Choosing one rules out at most three pairs
+including itself, by \eqref{eq:rec} and properness. For $s\ge12k$ there are at least
+$(\lceil s/2\rceil-3(k-1))^k\ge(s/4)^k$ ordered job-disjoint choices.
+An incident job, a meeting end and its partner give at most $2D^2$ geometries,
+each with both labels fixed. The ordered disjoint upper sum is $(2D^2p_*^2)^k$.
+With $s>u_0D/4$, division by $(u_0D/16)^k$ gives failure at most $10^{-k}$
+eventually. This argument works at the smaller relative scale because $u_0>0$
+is already fixed.
+
+For large $D$, $402k^2\le u_0D/8$. In particular the original blank and erasure
+total is at most
+\begin{equation}\label{eq:relative}
+ \gamma D+2zD+402k^2\le(1/8+1/16+1/8)u_0D\le u_0D .
+\end{equation}
+In either distinguishing problem $u_0\le\kappa c$. At every $d_v^G\in[cD,D]$
+each original contribution is at most $\kappa d_v^G/4$, their sum is at most
+$\kappa d_v^G$, $F$ costs at most $\kappa d_v^G/4$, and reciprocity costs at most
+$\kappa d_v^G/4$ when present. Hence $b(v)\le2\kappa d_v^G$ throughout this
+range. At \emph{all} vertices, $b(v)\le u_0D+\epsilon D+u_0D/4< r_0D$.
+The maximum $\dbl$ of $b(v)$ thus obeys the absolute bound needed for completion.
+
+\Needspace{8\baselineskip}
+\section{Two blanks on a cycle}\label{sec:holes}
+Deletion depending on the actual colors can leave many opposite blanks at one root,
+even when the blanks form a matching. To control this effect we record the reason
+for deletion of the opposite job. Fix a prospective blank $e=uv$ and regard the
+edges colored in $\Phi_1$ as old. Each record stores its surviving colored portion,
+the geometry of its two blanks, and any certificate described below. Keep the
+vertices of all named jobs, including the root, in the prefix.
+
+\begin{lemma}[Cost of an opposite blank]\label{lem:cost}
+Suppose a distinct opposite blank $f$ misses the vertices of the preceding record
+and those of $e$. In a sum over records with a specified surviving portion, the
+additional pin and vacancy weight for certifying $f$ is at most
+\begin{equation}\label{eq:cert}
+ B_{\rm del}=\eta+8m\tail(g)+8c\,\mathbf1_{\{F\ {\rm imposed}\}}+o(1).
+\end{equation}
+The error is uniform over prefixes of the stated size, also when both pair-erasure
+rules are imposed.
+\end{lemma}
+\begin{proof}
+Fix an order of the possible reasons and witnesses for each realized deletion.
+A job already vacant in $\Phi$ costs $\eta$. For an erased cycle through $f$ with no shared
+assignment, orient $f$, close its return path, and choose two labels from specified
+jobs. Counting both orientations costs at most $2mQ^2D^{j-2}p_*^j\le8m\rho^j$.
+For an erased $L$-path containing $f$, one end of $f$ starts a segment of
+$n'=L/2-1$ further edges on that path avoiding $f$. The color of $f$ is one of the
+two labels. With no shared assignment the weight including $f$ is
+$O(Q^2p_*\rho^{n'})=o(1)$.
+
+In either traversal stop at the first previously recorded assignment if there is
+one. Store $f$ with its color, the new portion, and the identity and orientation
+of that pin. There is at least one new edge between the chosen end of $f$ and the
+pin, because $f$ misses all prefix vertices. The pin fixes one label and one
+geometrically specified edge supplies the other. At gap length $s\ge1$, close through
+the specified end of the pin in at most $mD^{s-1}$ ways. The sum, including $f$,
+is at most
+\[
+ O(mMQp_*^2)\sum_{s\ge1}\rho^{s-1}=O_{m,\rho}(M/D).
+\]
+Take the cycle traversal off $f$ or the indicated path segment. A shared pin outside
+a stored segment needs no discount. Revisiting a previously named vertex without
+reusing an assignment also needs no discount.
+
+For an $F$-pair with two new assignments the cost is at most
+$4cD\,Qp_*^2\le8c$. With a previously named partner its color determines the entry
+at $f$, at cost at most $Mp_*$. For a reciprocal pair with two new jobs there are
+at most $2D$ partners and no free label, at cost $2Dp_*^2$. An earlier partner
+again leaves at most $2Mp_*$, since the meeting end and $\phi$ determine both labels.
+The last two estimates sum to $O((M+1)/D)$ for reciprocity.
+
+Crucially, each whole colored witness was erased, including both jobs of either
+kind of pair. It is job-disjoint from all surviving portions of the tuple, earlier
+or later, regardless of intersections at vertices. The first-shared-pin rule only
+discounts pins from previous certificates. Inconsistent pins or pin--vacancy
+collisions have probability zero. In each consistent record the weights paid
+multiply to $p_*^{|\cup P_i|}\eta^{|\cup H_i|}$. A stopped certificate already
+names the blank whose status was required, and each counted geometric object is
+recovered from its surviving portion and the blank positions. Thus a single use
+of \eqref{eq:joint} on the stored union, followed by summation over extensions,
+justifies \eqref{eq:cert}. This is the additional certificate needed in the
+argument of \cf{(5.5), Lemmas~5.2 and~5.3}.
+\end{proof}
+
+\paragraph{Opposite blanks on squares.}
+Let $S_e$ be the number of distinct old side labels on squares with $e$ and its
+opposite blank, zero when $e$ is colored. A side label forces the two old arms by
+properness. Their exits allow at most $m$ opposite jobs. Conversely, with $e,f$
+fixed, an arm from a specified end of $e$ goes to one of two ends of $f$ on at most
+$m$ copies, giving at most $2m$ realized side labels. Fix one realization per label
+for the moment estimate. Require a new label and both arm exits outside the prefix
+and the ends of $e$. A forbidden exit prescribes an arm up to $m$ choices from either
+end. This loses $O(mM)$ labels per step, including all earlier labels. The arms
+are then fresh and $f$ is disjoint from the previous vertices. Above $S_e>wD$
+there are at least $(wD/2)^k$ ordered choices. The two arms, their common label
+and the bridge have total weight at most $mD^2Qp_*^2\le2mD$. Apply
+Lemma~\ref{lem:cost}. The vacancy and cycle terms in $C_hB_{\rm del}$ cost at most $B_0/8$ each,
+and $8cC_h<B_0/8$. Hence $C_hB_{\rm del}<B_0$ eventually.
+Since $2m\le C_h$ and $B_0\le w/40$, division by the lower count gives
+$\Pr(S_e>wD)\le10^{-k}$.
+
+\paragraph{Two blanks on other cycles.}
+Temporarily allow each blank all list entries missing at both ends in $\Phi_1$.
+A feasible labeled cycle assigns its two blanks these entries to produce alternation.
+Orient the root $e$, specify its label and the other label, and trace from the
+ends of $e$. Whenever the next required color is present on an old edge it must
+be followed, because no blank at that vertex may take that color. Stop on first
+absence, rejecting a vertex repetition inconsistent with a simple cycle. With
+exactly one more blank the two stops fix its endpoints and its required color
+(or the colors disagree). At most $m$ jobs close the bridge. For adjacent blanks
+$e,f$, there are at most $2\dbl$ choices of $f$, and the old path between their
+noncommon ends has length at least two and fixes both labels by alternation. Parallel blanks
+cannot be consecutive on a vertex-simple cycle of length at least four. The
+old run is shorter than $L$, so on the rooted bounds there are at most
+$2\dbl C_XD$ adjacent obstructions.
+
+Let $N_e(I)$ count feasible labeled cycles of lengths in $I$, with disjoint blanks,
+omitting squares. Both labels occur on old edges since the cycle has length at least
+six. Its length is at most $2L$ after erasure. The root label has at most $Q$
+choices, and a next old edge at a root end gives at most $2D$ companion labels.
+The preceding trace bounds the number excluded by any remembered label in either
+position by $m(Q+2D)$. Above $b_0D^2$ obstructions, successively requiring both
+labels to be new still gives at least $(b_0D^2/2)^k$ ordered choices, as
+$mM(Q+2D)=o(D^2)$. This also makes their $j-2$ surviving assignments fresh.
+
+The geometry at length $j$ has at most $mjD^{j-2}$ choices, by closing off the root
+and specifying the other blank position. Two specified old edges supply the
+labels. For $j\ge h$ the sum per retained position is at most
+$4mD^2\sum_{j\ge h}j\rho^{j-2}<b_0D^2/40$, ignoring the blank status of $f$.
+For $6\le j<h$ the sum without a certificate is at most $C_hD^2$.
+If $f$ meets a prefix vertex, it is an internal vertex of the path off $e$.
+Name its position and split there into two positive fixed-end gaps. Their fillings
+number at most $m^2D^{j-3}$ for each choice. Allowing positions, prefix vertices,
+labels and fresh pins costs $O_{h,m}(MD)=o(D^2)$ in total. Keep the geometry alone
+in this exceptional case, together with the surviving pins. Otherwise apply
+\eqref{eq:cert}. Thus the short extension base is less than $b_0D^2/20$ for large
+$D$. In each range the upper sum divided by $(b_0D^2/2)^k$ gives failure at most
+$10^{-k}$. We have proved the two bounds
+\begin{equation}\label{eq:two}
+                    N_e([6,h))\le b_0D^2,\qquad N_e([h,\infty))\le b_0D^2
+\end{equation}
+at each specified root, with the stated separate failure probabilities.
+
+\paragraph{One simultaneous real outcome.}
+Forbid failure of the safe-choice, rooted, degree, erasure, square, two-blank and,
+where used, large-star tests. Group a bounded number of tests at each job, vertex or
+pair at distance at most two. The test probabilities are $O(10^{-k})+\exp(-D^{\Omega(1)})$.
+Group the class variables by endpoint pair and supply the selection tapes in advance,
+independently for every assignment. Inspection has already
+been integrated out. Pruning and the fixed calendar read a bounded additional ground
+radius. A two-blank cycle uses at most $2L$ edges, reading an erased status costs
+at most $L+O(1)$ more, and availability reads one incident star. The $F$ and reciprocal
+tests use bounded additional radius, with the choices of order, lists and $\phi$ fixed.
+All events thus have support in ground balls of radius $4L+O(1)$ around a specified
+endpoint. The overlap degree is at most $D^{8L+O(1)}$, with a polynomial allowance
+for different centers, including parallel jobs. Disjoint balls use independent
+coordinates, also for the categorical draws. Since $k\ge100(\log D)^3$ and
+$L=(\log D)^2+O(1)$, the product of event probability and overlap degree tends to
+zero. The symmetric local lemma as in \cf{Section~5.6} gives a real outcome passing
+every test.
+
+\section{Completion from the original lists}\label{sec:complete}
+Fix that outcome. For each blank $e=uv$ start with $\Safe(e)$. All its surviving
+entries are endpoint-available and short-cycle safe after the erasures, by monotonicity
+after removal of $e$'s own assignment. A longer alternating cycle with just this
+blank must have an old return path of length between $g-1$ and $L-1$. That path
+fixes the possible root label and was present in $\Phi$. Delete at most
+$X_{uv}(g-1)\le\sigma D$ such entries. At least $4\sigma Q-\sigma D\ge3\sigma D$
+remain. Remove also the colors of old $F$-neighbors, at most $4cD$. In the total
+problem an old reciprocal partner at $v$ would have color $\phi(u)$ and is unique
+if present. It forbids at most one entry at $uv$, and testing at $u$ forbids at
+most one more. Thus $3\sigma D-4cD-2\ge q:=\lceil\sigma D\rceil$ eventually. Truncate
+to a $q$-element menu independently of the forthcoming draws.
+
+Draw one entry independently and uniformly at every blank. We use the weight-two
+criterion of \cf{(6.1)}. If the sum of $2^{|V_B|}\Pr(B)$ over bad events $B$
+involving any particular variable is at most one, a simultaneous avoidance is
+possible. Indeed let $P(S)$ be the probability of avoiding all events supported
+inside $S$. To prove $P(S)\ge P(S\setminus\{e\})/2$ by induction, observe that the loss attributable to
+$B$ containing $e$ is at most $\Pr(B)P(S\setminus V_B)$ by independence, and by
+the preceding induction steps $P(S\setminus V_B)\le2^{|V_B|-1}P(S\setminus\{e\})$.
+Summing proves the claim, beginning with $P(\varnothing)=1$.
+
+At a fixed root the total charge for incident blank equalities is at most $8\dbl/q$.
+An opposite-blank square is prevented by excluding equality of the two entries,
+of probability at most $1/q$ even for different menus. With at most $m$ choices
+of opposite per side label, the charge is at most $4mS_e/q$. All other two-blank
+cycles prescribe both entries, so by \eqref{eq:two} and the adjacent count their
+charge is at most $4(2\dbl C_XD+2b_0D^2)/q^2$.
+
+For $s\ge3$ blanks orient the root once. If the next edge is old, choose the root
+label in $q$ ways and the next label in at most $D$ ways. Thereafter follow the
+forced old continuation to its first missing color, choosing a blank at each of
+the first $s-2$ such stops in at most $\dbl$ ways. For the last blank follow old
+edges from the current position and backwards from the far end of the root to the
+first missing colors. The stops specify both vertices, leaving at most $m$ closing
+copies. If the next edge is blank, choose it and its label in at most $\dbl q$ ways
+after the root label. There are then $s-3$ further nonclosing blank choices and the same
+final bridge bound. This includes all-blank cycles. Repetition of a vertex or a
+mismatch of the two labels at the bridge is rejected. Properness determines the
+next old \emph{copy} uniquely at every intermediate step. Thus there are at most
+$m(qD+q^2)\dbl^{s-2}$ labeled events, each of probability at most $q^{-s}$.
+The four cycle and properness contributions sum to at most
+\begin{align}
+ U_m={}&\frac{8r_0}{\sigma}+\frac1{16}+
+       \frac{8r_0C_X}{\sigma^2}+\frac1{32}
+       +4m(1+1/\sigma)\frac{2r_0/\sigma}{1-2r_0/\sigma}
+       <0.095. \label{eq:charge}
+\end{align}
+Indeed the first and third terms are at most $8/10^5$ each, and the last term is at most
+$16/(10^5-2)$ by \eqref{eq:budgets} and $\sigma<1$.
+
+Old--old $F$ and reciprocal violations were erased, and old--blank violations were
+removed from the menus. Equalities across two blank $F$-neighbors have additional
+charge at most $16cD/q$. For a reciprocal pair of blanks at most $2\dbl$ partners
+are possible, each prescribing two entries. Their additional charge is at most
+$8\dbl/q^2\le8r_0/(\sigma^2D)=o(1)$. In particular the combined charge is below
+$1/8$ eventually. For Moser--Tardos resampling~\cite{mt} put $w_B=2^{|V_B|}\Pr(B)$.
+The product of $1+w_C$ over events meeting $B$,
+including $B$, is at most $\exp(|V_B|/8)\le2^{|V_B|}$, as in \cf{Section~6.3}.
+
+The resulting proper edge coloring has no forbidden bichromatic cycle.
+The inequalities on $F$ distinguish every small equal-degree comparison.
+The deterministic bound following \eqref{eq:star} handles all large ones by
+\eqref{eq:relative} and the pair-erasure bounds. In the total coloring each small
+witness also avoids the compared vertex's own color. Endpoint deletions give total
+properness, and \eqref{eq:rec} excludes any three-colored total cycle. This proves
+Theorems~\ref{thm:edge}--\ref{thm:multi}.
+
+\paragraph{Distinction with parallel copies.}
+There is also an exact component restriction for adding edge distinction to
+Theorem~\ref{thm:multi}. In a two-vertex component the two stars consist of precisely
+the same jobs. Conversely, exclude these components and use the distinguishing
+choice of $u_0$ at the fixed multiplicity $m$. For adjacent vertices $u,v$ of equal
+degree write $B_{uv}$ for their common bundle. Each has another neighbor, since
+$d(u)=d(v)=|B_{uv}|$ would give the excluded component if either had no other neighbor.
+At small stars orient one comparison per \emph{neighbor pair}. Cyclically order
+the distinct neighbors of $u$ and choose one representative job of each bundle.
+For $u\to v$ use the representative of the successor bundle at $u$. Its color
+automatically differs from all of $B_{uv}$ and we test it against
+$\partial v\setminus B_{uv}$ as before. A job is used by at most one outgoing
+comparison per endpoint and receives at most $cD$ incoming inequalities per low
+endpoint. Thus \eqref{eq:F}, the whole-pair estimates and the completion charges
+hold. At large stars delete $B_{uv}$ from both stars in defining $Z$. The remaining
+job sets are disjoint, so \eqref{eq:joint} gives the same factorial bound \eqref{eq:star}. The
+intersection in a completion has size at most $m+(1-2\kappa)d<d$ eventually.
+This proves the distinguishing extension with the same list size.
+
+\Needspace{15\baselineskip}
+\section{Two boundaries}
+For a multigraph write $a'$ for the minimum ordinary palette size under the
+cycle convention of Theorem~\ref{thm:multi}. Write $K_n^{(\mu)}$ for the graph
+in which each edge of $K_n$ has $\mu$ copies.
+
+\begin{proposition}\label{prop:boundary}
+\textup{(a)} For every positive integer $\mu$,
+\[
+ a'(K_4^{(\mu)})=5\mu=\tfrac53\Delta=\tfrac54(\Delta+\mu),
+ \qquad a'(K_5^{(\mu)})=5\mu=\tfrac54\Delta
+\]
+with $\Delta$ taken in the respective graph. Barring bichromatic digons as well
+makes proper acyclic coloring impossible even for a single double edge.
+
+\textup{(b)} For every $r\ge3$ and $d\ge1$, a linear $r$-uniform hypergraph
+admits two matching color classes and a specified vertex with $(r-1)^d$
+distinct alternating root-to-leaf Berge traces of length $d$.
+\end{proposition}
+
+\begin{proof}
+On four vertices every color covers at most two jobs, and two jobs of the same
+color comprise one of the three perfect matching types. Two different types
+of doubletons would form a bichromatic vertex-simple square. All doubletons
+therefore have one type, with at most $\mu$ such classes. Each doubleton saves
+one color among $6\mu$ jobs, proving the lower bound. Use $\mu$ copies of that
+matching in distinct colors and give each of the other $4\mu$ jobs a private label.
+
+On five vertices matching capacity gives at least $10\mu/2$ colors. On
+$\mathbb Z/5\mathbb Z$ use the five matchings
+$\{\{i-1,i+1\},\{i-2,i+2\}\}$, one for each $i$. The midpoint identifies the
+unique class of every pair. Repeat this decomposition in $\mu$ layers, assigning
+a new label to each class in each layer. Two different matching types miss
+different vertices, so cannot both cover the four vertices of a square. Two
+copies of the same type are supported on two disjoint pairs. There is no longer
+even vertex-simple cycle on five vertices. The degrees are $3\mu$ and $4\mu$,
+respectively. Taking $\mu\to\infty$ disproves a uniform leading coefficient one
+when $\mu=\Theta(\Delta)$. Two parallel jobs in a proper coloring always use two
+different colors, proving the assertion about digons.
+
+For (b) take as vertices all words of length at most $d$ on $[r-1]$, with root
+the empty word. For each word $s$ of length less than $d$ make one edge
+$\{s,s1,\ldots,s(r-1)\}$ of color $|s|\bmod 2$. Two edges meet exactly when their
+indices are parent and child, and then in the child vertex alone. Thus the host is
+linear and each color is a matching. A Berge trace specifies its successive
+junctions as well as its edges. From a prefix it takes its own edge and exits
+through one of $r-1$ children. At each new junction the unique edge of the next
+color is its own child-generating edge, until the leaf. The words of length $d$
+therefore index exactly $(r-1)^d$ traces, even when two leaves are exits of the
+same final edge. The incidence graph is a tree. The branching occurs without
+any cycle, so the single continuation per color used in Section~\ref{sec:complete}
+already fails in this host. The full arbitrary-list Berge problem requires a
+different trace estimate. The existing common-palette completion and arbitrary-list
+partial coloring are given in \cf{Theorems~4(b) and~5(b)}, respectively.
+\end{proof}
+
+\section*{Finite verification}
+The accompanying Python program checks exact parameter inequalities and finite
+instances of the combinatorial constructions. Table~\ref{tab:checks} gives
+sufficient cutoffs, rounded upwards in blocks of $6\lceil(1-\rho)^{-1}\rceil$.
+For its geometric tails the program uses
+$\rho^n\le 2^{-\lfloor(1-\rho)n\rfloor}$ and sums the linear factor in
+$\sum_{j\ge h}j\rho^{j-2}$ exactly. For the simple graphs it uses the same
+parameters for both distinguishing theorems. The calendar is certified in
+exponent form. The asymptotic degree threshold and the probability estimates
+are established in the proofs.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Sufficient cutoffs and upper bounds on the charge per blank, rounded
+upwards. For $m=1$ the last column includes both distinguishing and reciprocal
+constraints. The rows with $m>1$ give the charge in Theorem~\ref{thm:multi}.}
+\label{tab:checks}
+\medskip
+\begin{tabular}{@{}ccccrr@{}}
+\toprule
+$m$ & $E$ & $\alpha$ & $h$ & $g$ & Weight-two charge\\
+\midrule
+$1$ & $1$ & $5/4$ & $2220$ & $2580$ & $0.09383008$ \\
+$1$ & $1/2$ & $5/4$ & $2220$ & $2580$ & $0.09383008$ \\
+$1$ & $1/4$ & $9/8$ & $6912$ & $7668$ & $0.09383005$ \\
+$1$ & $1/10$ & $21/20$ & $36792$ & $38556$ & $0.09383002$ \\
+\addlinespace[3pt]
+$2$ & $1/2$ & $5/4$ & $3780$ & $3960$ & $0.09379002$ \\
+$2$ & $1/4$ & $9/8$ & $12744$ & $13068$ & $0.09379002$ \\
+$2$ & $1/10$ & $21/20$ & $70308$ & $71316$ & $0.09379001$ \\
+\addlinespace[3pt]
+$3$ & $1/2$ & $5/4$ & $5400$ & $5580$ & $0.09377669$ \\
+$3$ & $1/4$ & $9/8$ & $18468$ & $18900$ & $0.09377668$ \\
+$3$ & $1/10$ & $21/20$ & $104076$ & $104832$ & $0.09377668$ \\
+\addlinespace[3pt]
+$5$ & $1/2$ & $5/4$ & $8640$ & $8820$ & $0.09376602$ \\
+$5$ & $1/4$ & $9/8$ & $30024$ & $30456$ & $0.09376601$ \\
+$5$ & $1/10$ & $21/20$ & $171360$ & $172368$ & $0.09376601$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The finite sampling tests enumerate the full real and inspection distributions
+on pairs of parallel classes and every subset of named entries. Other tests
+construct the inequality graph on small simple graphs, enumerate three-color
+total words, and count closing bridges on multigraph cycles. On four vertices
+the program checks primal and dual fractional matching-cover certificates for
+each admissible doubleton type and searches directly with nine and ten colors
+at $\mu=2$. On five vertices it enumerates all near-one-factorizations.
+The tree check traverses actual edge and vertex incidences to count terminal
+traces.
+
+\subsection*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the distinguishing and
+multigraph coloring problems, directed the proof strategy, and take responsibility for
+the content of the paper. AI assistants (Codex and Antigravity) contributed to proof
+exploration, verification scripting, and manuscript drafting.
+
+{\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt plus .4pt}
+\setlength{\parsep}{0pt}
+\raggedright
+\bibitem{amr} N. Alon, C. J. H. McDiarmid and B. A. Reed.
+\href{https://doi.org/10.1002/rsa.3240020303}{Acyclic coloring of graphs}.
+\emph{Random Structures Algorithms} \textbf{2} (1991), no.~3, 277--288.
+\bibitem{asz} N. Alon, B. Sudakov and A. Zaks.
+\href{https://doi.org/10.1002/jgt.1010}{Acyclic edge colorings of graphs}.
+\emph{J. Graph Theory} \textbf{37} (2001), no.~3, 157--167.
+\bibitem{cj} T. Coker and K. Johannson.
+\href{https://doi.org/10.1016/j.disc.2012.04.006}{The adjacent vertex distinguishing total chromatic number}.
+\emph{Discrete Math.} \textbf{312} (2012), no.~17, 2741--2750.
+\bibitem{dp} M. Delcourt and L. Postle.
+\href{https://doi.org/10.1112/jlms.70660}{Finding an almost perfect matching in a hypergraph
+avoiding forbidden submatchings}.
+\emph{J. London Math. Soc.} \textbf{114} (2026), no.~2, e70660.
+\href{https://arxiv.org/abs/2204.08981}{arXiv:2204.08981}.
+\bibitem{ep} L. Esperet and A. Parreau.
+\href{https://doi.org/10.1016/j.ejc.2013.02.007}{Acyclic edge-coloring using entropy compression}.
+\emph{European J. Combin.} \textbf{34} (2013), no.~6, 1019--1027.
+\bibitem{fiam} J. Fiam\v{c}\'{i}k.
+\href{https://dml.cz/handle/10338.dmlcz/136170}{The acyclic chromatic class of a graph} (in Russian).
+\emph{Math. Slovaca} \textbf{28} (1978), no.~2, 139--145.
+\bibitem{gjkkl} S. Glock, F. Joos, J. Kim, M. K\"uhn and L. Lichev.
+\href{https://doi.org/10.1112/jlms.12899}{Conflict-free hypergraph matchings}.
+\emph{J. London Math. Soc.} \textbf{109} (2024), no.~5, e12899.
+\href{https://arxiv.org/abs/2205.05564}{arXiv:2205.05564}.
+\bibitem{hat} H. Hatami.
+\href{https://doi.org/10.1016/j.jctb.2005.04.002}{$\Delta+300$ is a bound on the adjacent vertex distinguishing edge chromatic number}.
+\emph{J. Combin. Theory Ser. B} \textbf{95} (2005), no.~2, 246--256.
+\bibitem{jms} F. Joos, D. Mubayi and Z. Smith.
+\href{https://doi.org/10.1017/S0963548325100291}{Conflict-free hypergraph matchings and coverings}.
+\emph{Combin. Probab. Comput.} \textbf{35} (2026), no.~2, 230--254.
+\href{https://arxiv.org/abs/2407.18144}{arXiv:2407.18144}.
+\bibitem{jl} G. Joret and W. Lochet.
+\href{https://doi.org/10.1137/18M1200427}{Progress on the adjacent vertex distinguishing edge coloring conjecture}.
+\emph{SIAM J. Discrete Math.} \textbf{34} (2020), no.~4, 2221--2238.
+\bibitem{kahn} J. Kahn.
+\href{https://doi.org/10.1006/jcta.1996.0001}{Asymptotically good list-colorings}.
+\emph{J. Combin. Theory Ser. A} \textbf{73} (1996), no.~1, 1--59.
+\bibitem{kp} J. Kwa\'sny and J. Przyby\l o.
+\href{https://doi.org/10.1002/rsa.20813}{Asymptotically optimal bound on the adjacent vertex distinguishing edge choice number}.
+\emph{Random Structures Algorithms} \textbf{54} (2019), no.~4, 768--778.
+\href{https://arxiv.org/abs/1705.01637}{arXiv:1705.01637}.
+\bibitem{lsm} X. Li, W. Song and L. Miao.
+\href{https://doi.org/10.61091/ars162-01}{Acyclic total coloring of graphs with large girths}.
+\emph{Ars Combin.} \textbf{162} (2025), 3--12.
+\bibitem{lag} X.-S. Liu, M.-Q. An and Y. Gao.
+\href{https://doi.org/10.1007/s10255-007-7020-y}{An upper bound for the adjacent vertex distinguishing acyclic edge chromatic number of a graph}.
+\emph{Acta Math. Appl. Sin. Engl. Ser.} \textbf{25} (2009), no.~1, 137--140.
+\bibitem{mt} R. A. Moser and G. Tardos.
+\href{https://doi.org/10.1145/1667053.1667060}{A constructive proof of the general Lov\'asz local lemma}.
+\emph{J. ACM} \textbf{57} (2010), no.~2, article 11, 1--15.
+\bibitem{aecc} Q. Peng and P. Wu.
+\emph{The asymptotic acyclic edge coloring conjecture}. Zenodo (2026), version 2.0.0.
+\href{https://doi.org/10.5281/zenodo.25002252}{doi:10.5281/zenodo.25002252}.
+\bibitem{cfjm} Q. Peng and P. Wu.
+\emph{Joint estimates for conflict-free matchings and asymptotic acyclic colorings}.
+Zenodo (2026), version 1.0.0.
+\href{https://doi.org/10.5281/zenodo.25003854}{doi:10.5281/zenodo.25003854}.
+\bibitem{sczb} W. C. Shiu, W. H. Chan, Z.-F. Zhang and L. Bian.
+\href{https://doi.org/10.1007/s11766-011-2309-2}{On the adjacent vertex-distinguishing acyclic edge coloring of some graphs}.
+\emph{Appl. Math. J. Chinese Univ. Ser. B} \textbf{26} (2011), no.~4, 439--452.
+\bibitem{sw} X.-Y. Sun and J.-L. Wu.
+\href{https://doi.org/10.1007/s10114-011-8640-y}{Acyclic total colorings of planar graphs
+without $l$ cycles}.
+\emph{Acta Math. Sin. (Engl. Ser.)} \textbf{27} (2011), no.~7, 1315--1322.
+\bibitem{wp} P. Wu and Q. Peng.
+\emph{Adjacent-vertex-distinguishing total coloring in every degree}. Zenodo (2026), version 1.0.0.
+\href{https://doi.org/10.5281/zenodo.24991043}{doi:10.5281/zenodo.24991043}.
+\bibitem{zcl} Z. Zhang, X. Chen, J. Li, B. Yao, X. Lu and J. Wang.
+\href{https://doi.org/10.1360/03YS0207}{On adjacent-vertex-distinguishing total coloring of graphs}.
+\emph{Sci. China Ser. A Math.} \textbf{48} (2005), no.~3, 289--299.
+\bibitem{zlw} Z. Zhang, L. Liu and J. Wang.
+\href{https://doi.org/10.1016/S0893-9659(02)80015-5}{Adjacent strong edge coloring of graphs}.
+\emph{Appl. Math. Lett.} \textbf{15} (2002), no.~5, 623--626.
+\end{thebibliography}}
+\end{document}
